@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON BITE | Comida que explota</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Iconos (Feather/Lucide via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cursor Luminoso Personalizado -->
+    <div id="cursor-trail"></div>
+
+    <!-- Navegación -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo glitch" data-text="NEON BITE">NEON BITE</a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#menu" class="nav-link">MENÚ</a>
+                <a href="#experience" class="nav-link">EXPERIENCIA</a>
+                <a href="#promos" class="nav-link">PROMOS</a>
+                <button class="btn-glow btn-sm" id="navOrderBtn">PEDIR AHORA</button>
+            </div>
+
+            <div class="nav-icons">
+                <button class="icon-btn cart-btn" id="openCart">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="icon-btn hamburger" id="hamburgerMenu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <button class="close-menu" id="closeMenuBtn"><i data-lucide="x"></i></button>
+        <div class="mobile-links">
+            <a href="#menu" class="mobile-link">MENÚ</a>
+            <a href="#experience" class="mobile-link">EXPERIENCIA</a>
+            <a href="#promos" class="mobile-link">PROMOS</a>
+            <button class="btn-glow" style="margin-top: 2rem;">PEDIR AHORA</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title glitch-text" data-text="COMIDA QUE EXPLOTA">COMIDA QUE EXPLOTA</h1>
+            <p class="hero-subtitle">Sabores intensos, vibra cyberpunk y el mejor munchies urbano.</p>
+            <div class="hero-actions">
+                <button class="btn-glow btn-lg" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">ORDENAR YA</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i data-lucide="chevron-down" class="glow-icon"></i>
+        </div>
+    </header>
+
+    <!-- Menú Interactivo -->
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title neon-pink">MENÚ DIGITAL</h2>
+            
+            <div class="category-filters">
+                <button class="filter-btn active" data-filter="all">TODO</button>
+                <button class="filter-btn" data-filter="burgers">BURGERS</button>
+                <button class="filter-btn" data-filter="papas">PAPAS</button>
+                <button class="filter-btn" data-filter="bebidas">BEBIDAS</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Generado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section id="experience" class="section glass-section">
+        <div class="container">
+            <div class="experience-grid">
+                <div class="exp-text">
+                    <h2 class="neon-green">NO ES SOLO COMIDA. ES UN TRIP.</h2>
+                    <p>Ingredientes galácticos, recetas hackeadas para maximizar el sabor y un empaque que brilla en la oscuridad.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <i data-lucide="zap" class="neon-yellow-icon"></i>
+                            <span>ENTREGA FLASH</span>
+                        </div>
+                        <div class="stat-item">
+                            <i data-lucide="flame" class="neon-red-icon"></i>
+                            <span>SABOR PICANTE</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="exp-image">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cyberpunk Burger" class="glitch-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrito Lateral (Drawer) -->
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3 class="neon-blue">TU PEDIDO</h3>
+            <button class="icon-btn" id="closeCart"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Items del carrito -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>TOTAL:</span>
+                <span class="neon-pink" id="cartTotalDisplay">$0</span>
+            </div>
+            <button class="btn-glow btn-full" id="checkoutBtn">FINALIZAR PEDIDO</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo neon-blue">NEON BITE</span>
+                <p>2077 Night City, Sector 4.</p>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i data-lucide="instagram"></i></a>
+                <a href="#" class="social-icon"><i data-lucide="twitter"></i></a>
+                <a href="#" class="social-icon"><i data-lucide="twitch"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
